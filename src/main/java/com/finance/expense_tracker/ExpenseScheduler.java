@@ -9,45 +9,48 @@ public class ExpenseScheduler {
     private final ExpenseService expenseService;
     private final EmailService emailService;
 
-    private long lastEmailTime = 0; // ⏱ control email timing
+    private long lastEmailTime = 0;
 
     public ExpenseScheduler(ExpenseService expenseService, EmailService emailService) {
         this.expenseService = expenseService;
         this.emailService = emailService;
     }
 
-    @Scheduled(fixedDelay = 10000) // every 10 sec
+    @Scheduled(fixedDelay = 10000) // every 10 seconds
     public void checkAlertsAutomatically() {
 
-        synchronized (this) {
+        System.out.println("Checking alerts...");
 
-            System.out.println("Checking alerts...");
+        String alert = expenseService.checkAlert();
+        String categoryAlert = expenseService.checkCategoryAlert();
 
-            String alert = expenseService.checkAlert();
-            String categoryAlert = expenseService.checkCategoryAlert();
+        System.out.println(alert);
+        System.out.println(categoryAlert);
 
-            System.out.println(alert);
-            System.out.println(categoryAlert);
+        long currentTime = System.currentTimeMillis();
 
-            long currentTime = System.currentTimeMillis();
+        // ⏱ send email only every 30 seconds
+        if (currentTime - lastEmailTime > 30000) {
 
-            // ⏱ send email only every 30 sec
-            if (currentTime - lastEmailTime > 30000) {
+            StringBuilder message = new StringBuilder();
 
-                StringBuilder message = new StringBuilder();
+            if (alert != null && alert.contains("Warning")) {
+                message.append(alert);
+            }
 
-                if (alert != null && alert.contains("Warning")) {
-                    message.append(alert);
-                }
+            if (categoryAlert != null && !categoryAlert.isEmpty()) {
+                message.append("\n").append(categoryAlert);
+            }
 
-                if (categoryAlert != null) {
-                    message.append("\n").append(categoryAlert);
-                }
+            if (!message.toString().isEmpty()) {
 
-                if (!message.toString().isEmpty()) {
-                    emailService.sendEmail(message.toString());
-                    lastEmailTime = currentTime;
-                }
+                System.out.println("📨 Sending email...");
+
+                emailService.sendEmail(message.toString());
+
+                lastEmailTime = currentTime;
+
+
             }
         }
     }
