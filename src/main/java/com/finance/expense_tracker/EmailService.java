@@ -14,6 +14,8 @@ public class EmailService {
     private String brevoApiKey;
 
     public void sendEmail(String message) {
+        System.out.println("🚫 Email disabled temporarily");
+
         try {
 
             RestTemplate restTemplate = new RestTemplate();
