@@ -10,14 +10,14 @@ import java.util.*;
 @Service
 public class EmailService {
 
-    @Value("${brevo.api.key}")
+    @Value("${brevo.api.key:dummy_key}")
     private String brevoApiKey;
 
     public void sendEmail(String message) {
-        System.out.println("🚫 Email disabled temporarily");
+
+        System.out.println("📨 Sending expense alert email...");
 
         try {
-
             RestTemplate restTemplate = new RestTemplate();
 
             String url = "https://api.brevo.com/v3/smtp/email";
@@ -26,32 +26,37 @@ public class EmailService {
             headers.set("api-key", brevoApiKey);
             headers.setContentType(MediaType.APPLICATION_JSON);
 
-            Map<String, Object> body = new HashMap<>();
+            // Request body
+            Map<String, Object> requestBody = new HashMap<>();
 
-            Map<String, String> sender = new HashMap<>();
-            sender.put("email", "shuklakavya1604@gmail.com");
-            sender.put("name", "Expense App");
+            // Sender details
+            Map<String, String> senderDetails = new HashMap<>();
+            senderDetails.put("email", "shuklakavya1604@gmail.com");
+            senderDetails.put("name", "Expense App");
 
-            List<Map<String, String>> to = new ArrayList<>();
-            Map<String, String> recipient = new HashMap<>();
-            recipient.put("email", "shuklakavya1604@gmail.com");
-            to.add(recipient);
+            // Recipient details
+            Map<String, String> recipientDetails = new HashMap<>();
+            recipientDetails.put("email", "shuklakavya1604@gmail.com");
 
-            body.put("sender", sender);
-            body.put("to", to);
-            body.put("subject", "Expense Alert 🚨");
-            body.put("htmlContent", "<p>" + message + "</p>");
+            List<Map<String, String>> recipients = new ArrayList<>();
+            recipients.add(recipientDetails);
+
+            // Email content
+            requestBody.put("sender", senderDetails);
+            requestBody.put("to", recipients);
+            requestBody.put("subject", "Expense Update Notification");
+            requestBody.put("htmlContent", "<p>" + message + "</p>");
 
             HttpEntity<Map<String, Object>> request =
-                    new HttpEntity<>(body, headers);
+                    new HttpEntity<>(requestBody, headers);
 
             ResponseEntity<String> response =
                     restTemplate.postForEntity(url, request, String.class);
 
-            System.out.println("✅ Email sent: " + response.getBody());
+            System.out.println("✅ Email sent successfully: " + response.getBody());
 
         } catch (Exception e) {
-            System.out.println("❌ Email failed: " + e.getMessage());
+            System.out.println("❌ Failed to send email: " + e.getMessage());
             e.printStackTrace();
         }
     }
