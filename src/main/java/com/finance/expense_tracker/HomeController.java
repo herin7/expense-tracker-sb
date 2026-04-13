@@ -25,13 +25,11 @@ public class HomeController {
         String alert = expenseService.checkAlert();
         String categoryAlert = expenseService.checkCategoryAlert();
 
-        // ✅ Combine alerts safely
         if (categoryAlert != null && !categoryAlert.isEmpty()) {
             alert = alert + " | " + categoryAlert;
         }
 
         double monthlyTotal = expenseService.getCurrentMonthTotal();
-
         Map<String, Double> categorySummary = expenseService.getCategorySummary();
 
         model.addAttribute("expenses", list);
@@ -39,7 +37,7 @@ public class HomeController {
         model.addAttribute("monthlyTotal", monthlyTotal);
         model.addAttribute("categorySummary", categorySummary);
 
-        if (alert.contains("Warning") || alert.contains("⚠")) {
+        if (alert != null && (alert.contains("Warning") || alert.contains("⚠"))) {
             model.addAttribute("alertType", "danger");
         } else {
             model.addAttribute("alertType", "success");
@@ -48,7 +46,13 @@ public class HomeController {
         return "index";
     }
 
-    // ✅ ADD EXPENSE (WITH DEBUG)
+    // ✅ FIX: Handle GET /expenses (important)
+    @GetMapping("/expenses")
+    public String redirectToHome() {
+        return "redirect:/";
+    }
+
+    // ✅ ADD EXPENSE
     @PostMapping("/expenses")
     public String addExpense(Expense expense) {
 
