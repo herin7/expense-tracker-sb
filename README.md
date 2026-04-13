@@ -18,11 +18,14 @@ Tech Stack:
      Email Service: Brevo (REST API)  
      Deployment:Render
 
-    Demo Pictures:
-    1. Entering Data Of Value Eceeding Greater Than 5000
-    <img width="1161" height="843" alt="image" src="https://github.com/user-attachments/assets/794c0d51-50be-49c6-a15d-b73450b014f4" />
-    2. Email Triggered.
-    ![WhatsApp Image 2026-04-13 at 8 17 10 PM](https://github.com/user-attachments/assets/c9d1b764-59c7-40ec-9153-9e32bd80aba2)
+Demo Pictures:
+
+1.Entering Data Greater Than 5000
+![Expense Input](https://github.com/user-attachments/assets/794c0d51-50be-49c6-a15d-b73450b014f4)
+
+2.Email Triggered
+![WhatsApp Image 2026-04-13 at 8 17 10 PM](https://github.com/user-attachments/assets/d0f5ba05-fe61-479b-a7ee-d34ee4bdbadc)
+
 
     
 
