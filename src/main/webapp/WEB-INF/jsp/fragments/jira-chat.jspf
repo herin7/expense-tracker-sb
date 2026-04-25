@@ -1,0 +1,94 @@
+<%-- Floating AI chat widget. Calls POST /agent/chat. Requires an LLM API key in Settings. --%>
+<button class="chat-fab" id="chatFab" title="Ask FlowSpend AI" aria-label="Open chat">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0052cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto;margin-top:10px;">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+</button>
+
+<div class="chat-panel" id="chatPanel">
+    <div class="chat-head" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>FlowSpend AI</span>
+        <span style="display:flex;gap:8px;">
+            <button onclick="clearChat()" style="background:none;border:none;cursor:pointer;font-size:11px;color:#5e6c84;padding:0;" title="Clear conversation">Clear</button>
+            <button onclick="toggleChat()" style="background:none;border:none;cursor:pointer;font-size:16px;color:#5e6c84;padding:0;" title="Close">&times;</button>
+        </span>
+    </div>
+    <div class="chat-body" id="chatBody">
+        <div id="chatWelcome" style="color:#5e6c84;font-size:13px;padding:4px 0;">
+            Ask me anything about your spending — e.g. "How am I doing this month?" or "Where am I overspending?"
+        </div>
+    </div>
+    <div class="chat-foot">
+        <input type="text" id="chatInput" placeholder="Ask something..." autocomplete="off" onkeydown="if(event.key==='Enter')sendChat()"/>
+        <button class="btn btn-primary" onclick="sendChat()" style="padding:8px 12px;flex-shrink:0;">Send</button>
+    </div>
+</div>
+
+<script>
+(function() {
+    var fab = document.getElementById('chatFab');
+    var panel = document.getElementById('chatPanel');
+    var body = document.getElementById('chatBody');
+    var input = document.getElementById('chatInput');
+
+    window.toggleChat = function() {
+        panel.classList.toggle('open');
+        if (panel.classList.contains('open')) input.focus();
+    };
+
+    fab.addEventListener('click', toggleChat);
+
+    window.sendChat = function() {
+        var msg = input.value.trim();
+        if (!msg) return;
+        input.value = '';
+        appendMsg('user', msg);
+        var typing = appendMsg('assistant', '...');
+
+        fetch('${pageContext.request.contextPath}/agent/chat', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({message: msg})
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            typing.remove();
+            if (data.reply) {
+                appendMsg('assistant', data.reply);
+            } else {
+                appendMsg('assistant', data.error || 'Something went wrong. Add an API key in Settings.');
+            }
+        })
+        .catch(function() {
+            typing.remove();
+            appendMsg('assistant', 'Network error — check that the app is running.');
+        });
+    };
+
+    window.clearChat = function() {
+        fetch('${pageContext.request.contextPath}/agent/chat/clear', {method: 'POST'})
+            .then(function() {
+                var welcome = document.getElementById('chatWelcome');
+                body.innerHTML = '';
+                if (welcome) body.appendChild(welcome);
+            })
+            .catch(function() {});
+    };
+
+    function appendMsg(role, text) {
+        var welcome = document.getElementById('chatWelcome');
+        if (welcome) welcome.style.display = 'none';
+        var div = document.createElement('div');
+        div.style.cssText = 'margin-bottom:8px;';
+        var bubble = document.createElement('div');
+        bubble.style.cssText = role === 'user'
+            ? 'background:#0052cc;color:#fff;padding:7px 10px;border-radius:10px 10px 2px 10px;display:inline-block;max-width:90%;font-size:13px;float:right;clear:both;'
+            : 'background:#f4f5f7;color:#172b4d;padding:7px 10px;border-radius:10px 10px 10px 2px;display:inline-block;max-width:90%;font-size:13px;float:left;clear:both;';
+        bubble.textContent = text;
+        div.appendChild(bubble);
+        body.appendChild(div);
+        body.scrollTop = body.scrollHeight;
+        return div;
+    }
+})();
+</script>

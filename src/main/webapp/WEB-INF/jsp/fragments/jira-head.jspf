@@ -1,0 +1,203 @@
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <c:if test="${not empty _csrf}">
+    <meta name="csrf-token" content="${_csrf.token}"/>
+    <meta name="csrf-header" content="${_csrf.headerName}"/>
+    </c:if>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/gen-z.css"/>
+    <title><c:out value="${empty pageTitle ? 'Finance Agent' : pageTitle}"/></title>
+    <style>
+        :root {
+            --j-sidebar: #0747a6;
+            --j-sidebar-hover: #053970;
+            --j-bg: #f4f5f7;
+            --j-border: #dfe1e6;
+            --j-text: #172b4d;
+            --j-muted: #5e6c84;
+            --j-danger: #de350b;
+            --j-warn: #ffab00;
+            --j-info: #0065ff;
+        }
+        * { box-sizing: border-box; }
+        body.jira-app {
+            margin: 0;
+            font-family: Inter, system-ui, "Segoe UI", sans-serif;
+            font-size: 14px;
+            color: var(--j-text);
+            background: var(--j-bg);
+            min-height: 100vh;
+        }
+        .layout { display: flex; min-height: 100vh; }
+        .sidebar {
+            width: 232px;
+            flex-shrink: 0;
+            background: var(--j-sidebar);
+            color: #fff;
+            padding: 16px 0;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            overflow-y: auto;
+        }
+        .sidebar-brand {
+            padding: 0 16px 16px;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: -0.01em;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            margin-bottom: 8px;
+        }
+        .sidebar-brand a { color: #fff; text-decoration: none; }
+        .side-nav a {
+            display: block;
+            padding: 8px 16px;
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-size: 14px;
+            border-left: 3px solid transparent;
+        }
+        .side-nav a:hover { background: rgba(0,0,0,0.12); color: #fff; }
+        .side-nav a.is-active {
+            background: rgba(0,0,0,0.15);
+            border-left-color: #fff;
+            color: #fff;
+            font-weight: 600;
+        }
+        .layout-main {
+            margin-left: 232px;
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        .topbar {
+            height: 48px;
+            border-bottom: 1px solid var(--j-border);
+            background: #fff;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+        .topbar h1 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--j-text);
+        }
+        .layout-scroll { padding: 24px; max-width: 1200px; }
+        .panel {
+            background: #fff;
+            border: 1px solid var(--j-border);
+            border-radius: 3px;
+            margin-bottom: 16px;
+        }
+        .panel-h {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--j-border);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--j-muted);
+        }
+        .panel-b { padding: 16px; }
+        .grid-kpi { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+        .kpi {
+            border: 1px solid var(--j-border);
+            border-radius: 3px;
+            padding: 12px 14px;
+            background: #fff;
+        }
+        .kpi .lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--j-muted); }
+        .kpi .val { font-size: 22px; font-weight: 700; margin-top: 4px; }
+        .risk-HIGH { color: var(--j-danger); }
+        .risk-MEDIUM { color: #974f00; }
+        .risk-LOW { color: #006644; }
+        .banner {
+            padding: 12px 14px;
+            border-radius: 3px;
+            margin-bottom: 16px;
+            border: 1px solid var(--j-border);
+            font-weight: 500;
+        }
+        .banner.success { background: #e3fcef; border-color: #abf5d1; color: #006644; }
+        .banner.warn { background: #fffae6; border-color: #ffe380; color: #974f00; }
+        .banner.danger { background: #ffebe6; border-color: #ffbdad; color: #bf2600; }
+        table.data { width: 100%; border-collapse: collapse; font-size: 14px; }
+        table.data th, table.data td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--j-border); }
+        table.data th { color: var(--j-muted); font-size: 11px; text-transform: uppercase; font-weight: 600; }
+        .btn {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 3px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+        }
+        .btn-primary { background: #0052cc; color: #fff; }
+        .btn-primary:hover { background: #0747a6; }
+        .btn-subtle { background: #f4f5f7; color: var(--j-text); border: 1px solid var(--j-border); }
+        .btn-danger { background: #de350b; color: #fff; }
+        .btn-danger:hover { background: #bf2600; }
+        input.inp, select.inp {
+            width: 100%;
+            max-width: 360px;
+            padding: 8px 10px;
+            border: 1px solid var(--j-border);
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        label.lbl { display: block; font-size: 12px; font-weight: 600; color: var(--j-muted); margin-bottom: 4px; margin-top: 12px; }
+        label.lbl:first-child { margin-top: 0; }
+        .muted { color: var(--j-muted); font-size: 13px; }
+        .flash-ok { background: #e3fcef; border: 1px solid #abf5d1; color: #006644; padding: 10px 12px; border-radius: 3px; margin-bottom: 12px; }
+        .flash-err { background: #ffebe6; border: 1px solid #ffbdad; color: #bf2600; padding: 10px 12px; border-radius: 3px; margin-bottom: 12px; }
+        .bar { height: 6px; background: #ebecf0; border-radius: 3px; overflow: hidden; margin-top: 6px; }
+        .bar > i { display: block; height: 6px; background: #0052cc; border-radius: 3px; }
+        pre.api { margin: 0; font-size: 12px; max-height: 220px; overflow: auto; background: #f4f5f7; padding: 12px; border-radius: 3px; }
+        .decision-DENY { border-left: 4px solid var(--j-danger); }
+        .decision-DELAY { border-left: 4px solid var(--j-warn); }
+        .decision-ALLOW { border-left: 4px solid #006644; }
+        .chat-fab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 3px;
+            border: 1px solid var(--j-border);
+            background: #fff;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+            z-index: 40;
+        }
+        .chat-panel {
+            position: fixed;
+            bottom: 72px;
+            right: 20px;
+            width: 360px;
+            max-width: calc(100vw - 40px);
+            height: 400px;
+            max-height: 60vh;
+            background: #fff;
+            border: 1px solid var(--j-border);
+            border-radius: 3px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: none;
+            flex-direction: column;
+            z-index: 41;
+        }
+        .chat-panel.open { display: flex; }
+        .chat-head { padding: 10px 12px; border-bottom: 1px solid var(--j-border); font-weight: 600; font-size: 13px; }
+        .chat-body { flex: 1; overflow-y: auto; padding: 10px; font-size: 13px; }
+        .chat-foot { padding: 8px; border-top: 1px solid var(--j-border); display: flex; gap: 8px; }
+        .chat-foot input { flex: 1; padding: 8px; border: 1px solid var(--j-border); border-radius: 3px; }
+    </style>
+</head>

@@ -1,0 +1,18 @@
+<div class="topbar topbar-genz">
+    <h1><c:out value="${empty pageTitle ? 'Finance Agent' : pageTitle}"/></h1>
+    <div class="topbar-actions">
+        <c:choose>
+            <c:when test="${signedIn}">
+                <span class="user-chip" title="${currentUserEmail}"><c:out value="${currentUserName}"/></span>
+                <form class="inline-logout" method="post" action="${pageContext.request.contextPath}/logout">
+                    <%@ include file="/WEB-INF/jsp/fragments/csrf-hidden.jspf" %>
+                    <button type="submit" class="btn btn-subtle">Log out</button>
+                </form>
+            </c:when>
+            <c:otherwise>
+                <a href="${pageContext.request.contextPath}/login">Log in</a>
+                <a href="${pageContext.request.contextPath}/register" class="btn btn-primary" style="padding:8px 16px;">Sign up</a>
+            </c:otherwise>
+        </c:choose>
+    </div>
+</div>
