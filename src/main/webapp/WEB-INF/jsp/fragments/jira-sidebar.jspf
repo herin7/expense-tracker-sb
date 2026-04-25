@@ -6,6 +6,7 @@
         <a href="${pageContext.request.contextPath}/expenses" <c:if test="${activeNav eq 'expenses'}">class="is-active"</c:if>>Expenses</a>
         <a href="${pageContext.request.contextPath}/alerts" <c:if test="${activeNav eq 'alerts'}">class="is-active"</c:if>>Alerts</a>
         <a href="${pageContext.request.contextPath}/reports/monthly" <c:if test="${activeNav eq 'reports'}">class="is-active"</c:if>>Reports</a>
+        <a href="${pageContext.request.contextPath}/advisor" <c:if test="${activeNav eq 'advisor'}">class="is-active"</c:if>>AI Advisor</a>
         <a href="${pageContext.request.contextPath}/settings" <c:if test="${activeNav eq 'settings'}">class="is-active"</c:if>>Settings</a>
     </nav>
 </aside>

@@ -39,3 +39,19 @@ WHERE NOT EXISTS (SELECT 1 FROM app_settings WHERE setting_key = 'email_notifica
 INSERT INTO app_settings (setting_key, setting_value)
 SELECT 'last_brevo_request_at', '0'
 WHERE NOT EXISTS (SELECT 1 FROM app_settings WHERE setting_key = 'last_brevo_request_at');
+
+INSERT INTO app_settings (setting_key, setting_value)
+SELECT 'brevo_api_key', ''
+WHERE NOT EXISTS (SELECT 1 FROM app_settings WHERE setting_key = 'brevo_api_key');
+
+INSERT INTO app_settings (setting_key, setting_value)
+SELECT 'notification_recipient_email', ''
+WHERE NOT EXISTS (SELECT 1 FROM app_settings WHERE setting_key = 'notification_recipient_email');
+
+INSERT INTO app_settings (setting_key, setting_value)
+SELECT 'openai_api_key', ''
+WHERE NOT EXISTS (SELECT 1 FROM app_settings WHERE setting_key = 'openai_api_key');
+
+INSERT INTO app_settings (setting_key, setting_value)
+SELECT 'anthropic_api_key', ''
+WHERE NOT EXISTS (SELECT 1 FROM app_settings WHERE setting_key = 'anthropic_api_key');
