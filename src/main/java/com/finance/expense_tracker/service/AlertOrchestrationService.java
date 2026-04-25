@@ -6,6 +6,8 @@ import com.finance.expense_tracker.model.Expense;
 import com.finance.expense_tracker.repository.AlertRepository;
 import com.finance.expense_tracker.repository.BudgetRuleRepository;
 import com.finance.expense_tracker.repository.ExpenseRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -18,6 +20,8 @@ import java.util.stream.Collectors;
 @Service
 public class AlertOrchestrationService {
 
+    private static final Logger log = LoggerFactory.getLogger(AlertOrchestrationService.class);
+
     public static final String SEVERITY_INFO = "INFO";
     public static final String SEVERITY_WARN = "WARN";
     public static final String SEVERITY_CRITICAL = "CRITICAL";
@@ -25,19 +29,25 @@ public class AlertOrchestrationService {
     private final ExpenseRepository expenseRepository;
     private final BudgetRuleRepository budgetRuleRepository;
     private final AlertRepository alertRepository;
+    private final EmailService emailService;
 
     public AlertOrchestrationService(
             ExpenseRepository expenseRepository,
             BudgetRuleRepository budgetRuleRepository,
-            AlertRepository alertRepository
+            AlertRepository alertRepository,
+            EmailService emailService
     ) {
         this.expenseRepository = expenseRepository;
         this.budgetRuleRepository = budgetRuleRepository;
         this.alertRepository = alertRepository;
+        this.emailService = emailService;
     }
 
     public void onExpenseDataChanged(long userId, boolean allowEmail) {
         evaluateAndPersistAlerts(userId);
+        if (allowEmail && emailService.isEnabled()) {
+            dispatchEmailForCritical(userId);
+        }
     }
 
     public void reconcileWithoutEmail() {
@@ -201,6 +211,25 @@ public class AlertOrchestrationService {
                 .filter(e -> e.getDate() != null && !e.getDate().isBefore(from) && !e.getDate().isAfter(to))
                 .filter(e -> e.getCategory() != null && !e.getCategory().isBlank())
                 .collect(Collectors.groupingBy(Expense::getCategory, Collectors.summingDouble(Expense::getAmount)));
+    }
+
+    private void dispatchEmailForCritical(long userId) {
+        List<AlertRecord> unacked = alertRepository.findUnacknowledgedByUser(userId);
+        unacked.stream()
+                .filter(a -> SEVERITY_CRITICAL.equals(a.getSeverity()) && !a.isEmailSent())
+                .findFirst()
+                .ifPresent(alert -> {
+                    String html = "<h2 style='color:#de350b'>FlowSpend Alert</h2>"
+                            + "<p><strong>" + alert.getAlertType() + "</strong></p>"
+                            + "<p>" + alert.getMessage() + "</p>"
+                            + "<p style='color:#5e6c84;font-size:12px'>Generated at " + alert.getCreatedAt() + "</p>";
+                    boolean sent = emailService.sendAlertEmail(
+                            "⚠ FlowSpend Critical Alert: " + alert.getAlertType(), html);
+                    if (sent) {
+                        alertRepository.markEmailSent(alert.getId());
+                        log.info("Email dispatched for alert id={}", alert.getId());
+                    }
+                });
     }
 
     public String bannerSummary(long userId) {
