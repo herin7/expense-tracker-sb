@@ -42,11 +42,19 @@ public class LlmService {
      * Returns null if no provider is configured or both fail.
      */
     public String chat(List<Map<String, String>> messages) {
+        return chatWithProvider(messages, preferredProvider);
+    }
+
+    public String chatWithProvider(List<Map<String, String>> messages, String provider) {
         String oai = resolveOpenaiKey();
         String ant = resolveAnthropicKey();
 
-        if ("anthropic".equalsIgnoreCase(preferredProvider) && !ant.isBlank()) {
+        if ("anthropic".equalsIgnoreCase(provider) && !ant.isBlank()) {
             String result = callAnthropic(messages, ant);
+            if (result != null) return result;
+        }
+        if ("openai".equalsIgnoreCase(provider) && !oai.isBlank()) {
+            String result = callOpenAI(messages, oai);
             if (result != null) return result;
         }
         if (!oai.isBlank()) {

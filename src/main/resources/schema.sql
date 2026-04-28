@@ -92,3 +92,28 @@ CREATE TABLE IF NOT EXISTS chat_message (
 );
 
 CREATE INDEX IF NOT EXISTS idx_chat_message_conv ON chat_message(conversation_key);
+
+CREATE TABLE IF NOT EXISTS feedback_submission (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL DEFAULT 1,
+    submitter_name VARCHAR(120) NOT NULL,
+    submitter_email VARCHAR(160) NOT NULL,
+    role_type VARCHAR(20) NOT NULL,
+    priority VARCHAR(20) NOT NULL,
+    message VARCHAR(2000) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_feedback_user_created ON feedback_submission(user_id, created_at);
+
+CREATE TABLE IF NOT EXISTS split_expense (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL DEFAULT 1,
+    title VARCHAR(255) NOT NULL,
+    total_amount DOUBLE NOT NULL,
+    paid_by VARCHAR(120) NOT NULL,
+    participants_csv VARCHAR(1200) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_split_expense_user_created ON split_expense(user_id, created_at);

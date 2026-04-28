@@ -33,10 +33,10 @@
 </header>
 
 <section class="gz-hero">
-    <h1>Spend smarter.<br/><span>Stress never.</span></h1>
+    <h1>FlowSpend mini project.<br/><span>MVC, JDBC, reports.</span></h1>
     <p>
-        FlowSpend is your AI-assisted expense HQ: log purchases, see live budgets,
-        get purchase verdicts, and chat with a copilot that actually knows your numbers.
+        A complete Spring MVC web app for Advance Java Programming: collect user data,
+        process it on server-side resources, maintain relational consistency via JDBC, and generate reports.
     </p>
     <div class="gz-cta-row">
         <c:choose>
@@ -48,29 +48,31 @@
                 <a class="gz-btn" href="${pageContext.request.contextPath}/login">I already have an account</a>
             </c:otherwise>
         </c:choose>
+        <a class="gz-btn" href="${pageContext.request.contextPath}/feedback">Try data collection form</a>
+        <a class="gz-btn" href="${pageContext.request.contextPath}/reports/feedback">View generated report</a>
     </div>
 </section>
 
 <section class="gz-features" aria-label="Features">
     <article class="gz-card">
-        <span class="gz-tag">Live</span>
-        <h3>Per-user data</h3>
-        <p>Every profile, expense, and alert is scoped to you. Share the app with roommates or your study group — nobody sees anyone else’s rows.</p>
+        <span class="gz-tag">Collect</span>
+        <h3>User Data Collection</h3>
+        <p>Interactive forms capture expenses and citizen/admin feedback with role, priority, and detailed message fields.</p>
     </article>
     <article class="gz-card">
-        <span class="gz-tag">MVC</span>
-        <h3>Dashboard insights</h3>
-        <p>Month-to-date totals, a simple forecast, risk hints from your own data — no external APIs required for the course demo.</p>
+        <span class="gz-tag">Process</span>
+        <h3>Server-Side Processing</h3>
+        <p>Spring MVC controllers and services validate user submissions, compute analytics, and trigger alert logic.</p>
     </article>
     <article class="gz-card">
-        <span class="gz-tag">Control</span>
-        <h3>Budgets &amp; alerts</h3>
-        <p>Category caps, monthly guardrails, and automatic nudges when spending patterns go off the rails — without the boring spreadsheet energy.</p>
+        <span class="gz-tag">Persist</span>
+        <h3>JDBC Data Integrity</h3>
+        <p>All features are backed by relational schema tables and JdbcTemplate repositories for consistent data storage.</p>
     </article>
     <article class="gz-card">
         <span class="gz-tag">Reports</span>
-        <h3>Monthly breakdowns</h3>
-        <p>Slice any month by category, spot drift early, and walk into payday with receipts (metaphorically — we’re not printing paper).</p>
+        <h3>Automatic Report Generation</h3>
+        <p>Generate monthly expense reports and feedback analytics reports to support functional requirements and evaluation demos.</p>
     </article>
 </section>
 

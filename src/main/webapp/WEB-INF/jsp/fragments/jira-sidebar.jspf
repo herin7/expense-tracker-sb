@@ -4,9 +4,12 @@
         <a href="${pageContext.request.contextPath}/" <c:if test="${activeNav eq 'home'}">class="is-active"</c:if>>Home</a>
         <a href="${pageContext.request.contextPath}/dashboard" <c:if test="${activeNav eq 'dashboard'}">class="is-active"</c:if>>Dashboard</a>
         <a href="${pageContext.request.contextPath}/expenses" <c:if test="${activeNav eq 'expenses'}">class="is-active"</c:if>>Expenses</a>
+        <a href="${pageContext.request.contextPath}/split-expenses" <c:if test="${activeNav eq 'split'}">class="is-active"</c:if>>Split With Friends</a>
+        <a href="${pageContext.request.contextPath}/feedback" <c:if test="${activeNav eq 'feedback'}">class="is-active"</c:if>>Data Collection</a>
         <a href="${pageContext.request.contextPath}/alerts" <c:if test="${activeNav eq 'alerts'}">class="is-active"</c:if>>Alerts</a>
         <a href="${pageContext.request.contextPath}/reports/monthly" <c:if test="${activeNav eq 'reports'}">class="is-active"</c:if>>Reports</a>
         <a href="${pageContext.request.contextPath}/advisor" <c:if test="${activeNav eq 'advisor'}">class="is-active"</c:if>>AI Advisor</a>
+        <a href="${pageContext.request.contextPath}/tax-consultant" <c:if test="${activeNav eq 'tax'}">class="is-active"</c:if>>AI Tax Consultant</a>
         <a href="${pageContext.request.contextPath}/settings" <c:if test="${activeNav eq 'settings'}">class="is-active"</c:if>>Settings</a>
     </nav>
 </aside>
